@@ -11,3 +11,21 @@ git mv project_name <new_project>
 grep -rl --exclude-dir={.git,.venv} 'project_name' ./ | xargs -n 1 sed -i 's/project\_name/<new_project>/g'
 git commit -am "rename project"
 ```
+
+## 推奨開発環境
+
+開発に関しては[Visual Studio Code](https://code.visualstudio.com/)の使用を想定する．
+また，以下の拡張を使用する．
+
+- [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
+- [Pylance](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance)
+- [Python Docstring Generator](https://marketplace.visualstudio.com/items?itemName=njpwerner.autodocstring)
+- [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
+
+## CI
+
+GitHub Actions用の設定をリポジトリに含んでいるため，`main`ブランチへのpushないしpull requestを行うたびに以下の処理がCIとして回る．
+
+- [black](https://github.com/psf/black)によるコードの整形及び[flake8](https://flake8.pycqa.org/en/latest/)によるコードチェック．
+    - blackによるコード整形によって修正が加えられた場合，その結果は自動でコミットされるため注意．
+- `test`ディレクトリ以下に配置された単体テストの実行．
