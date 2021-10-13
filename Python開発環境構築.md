@@ -1,10 +1,4 @@
-最低限の開発環境を整えるまでの手順を説明する．
-なお，下記の環境を前提とする．
-
-| item | values |
-| --- | --- |
-| OS | Ubuntu 20.04 LTS |
-| 使用エディタ | Visual Studio Code |
+最低限の開発環境を整えるまでの手順を説明する．なお，以下のコマンド例はUbuntu 20.04を前提としているため，他の環境では適宜読み替えること（個人的には，Windowsユーザであれば[WSL](https://docs.microsoft.com/ja-jp/windows/wsl/install)の使用をおすすめする）．
 
 ## pyenvのインストール
 
