@@ -14,13 +14,14 @@ git commit -am "rename project"
 
 ## 推奨開発環境
 
-開発に関しては[Visual Studio Code](https://code.visualstudio.com/)の使用を想定する．
-また，以下の拡張を使用する．
+開発に関しては[Visual Studio Code](https://code.visualstudio.com/)の使用を想定する．また，以下の拡張を使用する．
 
 - [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
 - [Pylance](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance)
 - [Python Docstring Generator](https://marketplace.visualstudio.com/items?itemName=njpwerner.autodocstring)
 - [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker)
+
+なお，VS Codeで初めてリポジトリを開いた際はコマンドで`> Python: Select Interpreter`と入力し，対応する仮想環境内の`python`を指定すること．2回目以降は選択したインタプリタが優先して使用されるため，この操作は必要ない．
 
 ## CI
 
