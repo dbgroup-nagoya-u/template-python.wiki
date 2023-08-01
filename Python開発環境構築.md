@@ -5,22 +5,22 @@
 [コンパイルなどに必要なライブラリを手元のOSにインストール](https://github.com/pyenv/pyenv/wiki#suggested-build-environment)する．
 
 ```bash
-sudo apt-get update; sudo apt-get install make build-essential libssl-dev zlib1g-dev \
-libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm \
+sudo apt update; sudo apt install build-essential libssl-dev zlib1g-dev \
+libbz2-dev libreadline-dev libsqlite3-dev curl \
 libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 ```
 
-[pyenvをインストール](https://github.com/pyenv/pyenv-installer)し，必要な`PATH`などを`~/.bashrc`へ加えシェルを再起動．
+[pyenvをインストール](https://github.com/pyenv/pyenv-installer)し，必要な`PATH`などを`~/.profile`および`~/.bashrc`へ加えシェルを再起動．
 
 ```bash
 curl https://pyenv.run | bash
 cat << 'EOF' >> ${HOME}/.profile
 
-#enable pyenv
+# enable pyenv
 export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
+command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
 EOF
 exec $SHELL
 ```
