@@ -10,11 +10,14 @@ libbz2-dev libreadline-dev libsqlite3-dev curl \
 libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 ```
 
-[pyenvをインストール](https://github.com/pyenv/pyenv-installer)し，必要な`PATH`などを`~/.profile`および`~/.bashrc`へ加えシェルを再起動．
+[pyenvをインストール](https://github.com/pyenv/pyenv-installer)し，必要な`PATH`などを`~/.bashrc`へ加えシェルを再起動．なお，Bashを使用している場合は`~/.profile`が`~/.bashrc`を読み込んでくれるが，他のシェルを使用している場合は適宜`~/.profile`へも書き込むこと．
 
 ```bash
 curl https://pyenv.run | bash
-cat << 'EOF' >> ${HOME}/.profile
+```
+
+```bash
+cat << 'EOF' >> ${HOME}/.bashrc
 
 # enable pyenv
 export PYENV_ROOT="$HOME/.pyenv"
